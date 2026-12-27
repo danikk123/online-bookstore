@@ -1,0 +1,97 @@
+{
+  "_id": {
+    "$oid": "68e707519016ef93dd1bb0c4"
+  },
+  "isbn": "9786010000005",
+  "title": "Practical Garden",
+  "authors": [
+    {
+      "_id": {
+        "$oid": "694775de165f3d8ccca3a7d7"
+      },
+      "name": "David Wilson"
+    },
+    {
+      "_id": {
+        "$oid": "68bcb0f71cdd018caf0b93f8"
+      },
+      "name": "Dana Sadykov"
+    }
+  ],
+  "categories": [
+    "Business",
+    "Programming"
+  ],
+  "language": "kk",
+  "format": "ebook",
+  "price": 9400,
+  "stock": 72,
+  "pages": 319,
+  "publishedAt": {
+    "$date": "2020-03-26T18:26:31Z"
+  },
+  "soldCount": 158,
+  "ratingSum": 157,
+  "ratingCount": 43,
+  "ratingAvg": 3.65,
+  "latestReviews": [
+    {
+      "reviewId": {
+        "$oid": "6b25ad45c20995bd82b33515"
+      },
+      "customerName": "Yerlan Tulegenov",
+      "rating": 3,
+      "title": "Good in places",
+      "createdAt": {
+        "$date": "2026-12-18T22:01:41Z"
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "6b2546e77095cb85dc6a69eb"
+      },
+      "customerName": "Kamila Akhmetov",
+      "rating": 3,
+      "title": "Good in places",
+      "createdAt": {
+        "$date": "2026-12-18T14:44:55Z"
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "6b24fcb3bc93b1fdcb7411dd"
+      },
+      "customerName": "Maria Kim",
+      "rating": 5,
+      "title": "Excellent",
+      "createdAt": {
+        "$date": "2026-12-18T09:28:19Z"
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "6b22bec7da983a58143a0753"
+      },
+      "customerName": "Aruzhan Wilson",
+      "rating": 5,
+      "title": "One of the best this year",
+      "createdAt": {
+        "$date": "2026-12-16T16:39:35Z"
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "6b1dcf4c5b039f15ba09bedf"
+      },
+      "customerName": "Ivan Petrova",
+      "rating": 4,
+      "title": "Worth reading",
+      "createdAt": {
+        "$date": "2026-12-12T22:48:44Z"
+      }
+    }
+  ],
+  "createdAt": {
+    "$date": "2025-10-09T00:52:33Z"
+  }
+}

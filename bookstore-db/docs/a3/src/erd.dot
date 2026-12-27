@@ -1,0 +1,35 @@
+graph ERD {
+  layout=neato; overlap=true; splines=line; dpi=200; pad=0.2; bgcolor=white;
+  node [fontname="Liberation Sans", fontsize=17, penwidth=1.2];
+  edge [fontname="Liberation Sans", fontsize=16, penwidth=1.1, color="#444444"];
+  node [shape=box, style="filled,rounded", fillcolor="#E8F0FA"];
+  Author [pos="-1.3,6!", label=<<b>AUTHOR</b><br/>name<br/>country<br/>birth year<br/>bio>];
+  Book [pos="6,6!", label=<<b>BOOK</b><br/>ISBN<br/>title<br/>categories<br/>language, format<br/>price, stock<br/>pages, publication date>];
+  Review [pos="13.3,6!", label=<<b>REVIEW</b><br/>rating 1-5<br/>title<br/>text<br/>verified purchase<br/>date>];
+  Customer [pos="12,0.5!", label=<<b>CUSTOMER</b><br/>name<br/>email<br/>phone<br/>registration date>];
+  Order [pos="4,0.5!", label=<<b>ORDER</b><br/>order number<br/>total<br/>status<br/>payment method<br/>date>];
+  Address [pos="12,-3!", label=<<b>ADDRESS</b><br/>label<br/>city, street<br/>postal code>];
+  StatusChange [pos="0,-3!", label=<<b>STATUS CHANGE</b><br/>status<br/>time>];
+  node [shape=diamond, style=filled, fillcolor="#FFF2CC", fontsize=16, margin="0.02,0.02"];
+  writes [pos="2.4,6!"]; has [pos="9.2,6!", label="receives"];
+  posts [pos="12,3.3!", label="writes"];
+  places [pos="8,0.5!"]; contains [pos="4.2,3.3!", label="contains\n(quantity,\nunit price)"];
+  cart [pos="8.8,3.3!", label="has in cart\n(quantity,\nadded at)"];
+  lives [pos="12,-1.4!", label="has"]; records [pos="1.5,-1.4!", label="passes\nthrough"];
+  Author -- writes [label="M (1-3 per book)", ];
+  writes -- Book [label="N (0-45 per author)"];
+  Book -- has [label="1"];
+  has -- Review [label="N (0-2,000+)"];
+  Customer -- posts [label="1"];
+  posts -- Review [label="N (0-100)"];
+  Customer -- places [label="1"];
+  places -- Order [label="N (0-200)"];
+  Order -- contains [label="M (per book: 0-1,000s)"];
+  contains -- Book [label="N (1-20 per order)"];
+  Customer -- cart [label="M (per book: 0-100s)"];
+  cart -- Book [label="N (0-20 per cart)"];
+  Customer -- lives [label="1"];
+  lives -- Address [label="N (1-5)"];
+  Order -- records [label="1"];
+  records -- StatusChange [label="N (1-4)"];
+}

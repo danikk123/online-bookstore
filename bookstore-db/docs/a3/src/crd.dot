@@ -1,0 +1,68 @@
+digraph CRD {
+  graph [layout=dot, rankdir=LR, splines=polyline, overlap=false,
+         nodesep=0.55, ranksep=1.05, pad=0.25, bgcolor=white,
+         outputorder=edgesfirst, dpi=220];
+  node [shape=plain, fontname="Liberation Sans", fontsize=11];
+  edge [fontname="Liberation Sans", fontsize=10, color="#C00000",
+        fontcolor="#C00000", penwidth=1.35, arrowsize=0.75];
+
+  authors [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>authors</b></font></td></tr>
+    <tr><td align="left">_id: objectId</td></tr>
+    <tr><td align="left">name: string</td></tr>
+    <tr><td align="left">country: string; birthYear: int</td></tr>
+    <tr><td align="left">bio: string; createdAt: date</td></tr>
+  </table>>];
+
+  books [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>books</b></font></td></tr>
+    <tr><td align="left">_id: objectId; isbn: string (unique)</td></tr>
+    <tr><td align="left">title: string; categories: string[] (max 3)</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>authors[] (embedded copy, max 5)</b><br align="left"/>_id &#8594; authors; name (copied)</td></tr>
+    <tr><td align="left">language, format: string</td></tr>
+    <tr><td align="left">price, stock, pages: int; publishedAt: date</td></tr>
+    <tr><td align="left">soldCount: int (computed)</td></tr>
+    <tr><td align="left">ratingSum, ratingCount, ratingAvg (computed)</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>latestReviews[] (subset, max 5)</b><br align="left"/>reviewId &#8594; reviews; customerName, rating,<br align="left"/>title, createdAt (copied fields)</td></tr>
+    <tr><td align="left">createdAt: date</td></tr>
+  </table>>];
+
+  reviews [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>reviews</b></font></td></tr>
+    <tr><td align="left">_id: objectId; bookId &#8594; books</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>customer (embedded reference copy)</b><br align="left"/>_id &#8594; customers; name (copied)</td></tr>
+    <tr><td align="left">rating: int (1-5); title, text: string</td></tr>
+    <tr><td align="left">verifiedPurchase: bool; createdAt: date</td></tr>
+  </table>>];
+
+  orders [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>orders</b></font></td></tr>
+    <tr><td align="left">_id: objectId; orderNo: string (unique)</td></tr>
+    <tr><td align="left">customerId &#8594; customers</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>items[] (embedded, 1-20)</b><br align="left"/>bookId &#8594; books; title, price (snapshot), quantity</td></tr>
+    <tr><td align="left">total: int; status: string</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>statusHistory[] (embedded, max 10)</b><br align="left"/>status, at</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>shippingAddress (embedded)</b><br align="left"/>city, street, postalCode</td></tr>
+    <tr><td align="left">paymentMethod: string; createdAt: date</td></tr>
+  </table>>];
+
+  customers [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>customers</b></font></td></tr>
+    <tr><td align="left">_id: objectId; name, email, phone: string</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>addresses[] (embedded, max 5)</b><br align="left"/>label, city, street, postalCode, isDefault</td></tr>
+    <tr><td bgcolor="#E2F0D9" align="left"><b>cart[] (embedded, max 20)</b><br align="left"/>bookId &#8594; books; quantity, addedAt</td></tr>
+    <tr><td align="left">registeredAt: date</td></tr>
+  </table>>];
+
+  { rank=same; authors; orders; }
+  { rank=same; books; customers; }
+  { rank=same; reviews; }
+
+  authors -> books [dir=both, arrowtail=crow, arrowhead=crow, label="M:N authors"];
+  books -> reviews [dir=both, arrowtail=tee, arrowhead=crow, label="1:N reviews"];
+  books -> reviews [dir=forward, arrowhead=vee, style=dashed, label="latest subset 0-5"];
+  orders -> books [dir=both, arrowtail=crow, arrowhead=crow, label="M:N order lines"];
+  customers -> books [dir=both, arrowtail=crow, arrowhead=crow, label="M:N cart lines"];
+  customers -> orders [dir=both, arrowtail=tee, arrowhead=crow, label="1:N orders"];
+  customers -> reviews [dir=both, arrowtail=tee, arrowhead=crow, label="1:N reviews"];
+}

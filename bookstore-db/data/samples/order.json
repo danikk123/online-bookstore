@@ -1,0 +1,64 @@
+{
+  "_id": {
+    "$oid": "695eadc3c13834ab90ca49cd"
+  },
+  "orderNo": "ORD-000005",
+  "customerId": {
+    "$oid": "6934fa6276c760e171843254"
+  },
+  "items": [
+    {
+      "bookId": {
+        "$oid": "691a0edfca4bcc5cd8164af4"
+      },
+      "title": "The Patient City",
+      "price": 3400,
+      "quantity": 1
+    },
+    {
+      "bookId": {
+        "$oid": "6932a1f7df44d9b1e2241264"
+      },
+      "title": "The Mountain of the Quiet Caravan",
+      "price": 14800,
+      "quantity": 3
+    }
+  ],
+  "total": 47800,
+  "status": "delivered",
+  "statusHistory": [
+    {
+      "status": "new",
+      "at": {
+        "$date": "2026-01-07T19:02:27Z"
+      }
+    },
+    {
+      "status": "paid",
+      "at": {
+        "$date": "2026-01-09T17:02:27Z"
+      }
+    },
+    {
+      "status": "shipped",
+      "at": {
+        "$date": "2026-01-10T11:02:27Z"
+      }
+    },
+    {
+      "status": "delivered",
+      "at": {
+        "$date": "2026-01-10T18:02:27Z"
+      }
+    }
+  ],
+  "shippingAddress": {
+    "city": "Astana",
+    "street": "Tole Bi St 151",
+    "postalCode": "054182"
+  },
+  "paymentMethod": "kaspi",
+  "createdAt": {
+    "$date": "2026-01-07T19:02:27Z"
+  }
+}

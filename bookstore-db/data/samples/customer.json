@@ -1,0 +1,56 @@
+{
+  "_id": {
+    "$oid": "6933ee53cfae365890819a03"
+  },
+  "name": "Timur Seitkali",
+  "email": "timur.seitkali11@example.com",
+  "phone": "+77169121638",
+  "addresses": [
+    {
+      "label": "home",
+      "city": "Almaty",
+      "street": "Kunaev St 13",
+      "postalCode": "123709",
+      "isDefault": true
+    },
+    {
+      "label": "work",
+      "city": "Shymkent",
+      "street": "Kabanbay Batyr Ave 50",
+      "postalCode": "144201",
+      "isDefault": false
+    }
+  ],
+  "cart": [
+    {
+      "bookId": {
+        "$oid": "69430ca36d262454e1b8cdaf"
+      },
+      "quantity": 1,
+      "addedAt": {
+        "$date": "2026-12-19T14:28:12Z"
+      }
+    },
+    {
+      "bookId": {
+        "$oid": "6923cb28b98a26cf3c4717f0"
+      },
+      "quantity": 2,
+      "addedAt": {
+        "$date": "2026-12-16T22:15:54Z"
+      }
+    },
+    {
+      "bookId": {
+        "$oid": "6951a91f3d677c1984110ceb"
+      },
+      "quantity": 1,
+      "addedAt": {
+        "$date": "2026-12-08T21:17:56Z"
+      }
+    }
+  ],
+  "registeredAt": {
+    "$date": "2025-12-06T08:50:27.600Z"
+  }
+}

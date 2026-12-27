@@ -1,0 +1,21 @@
+@startuml
+skinparam dpi 200
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+actor Visitor
+participant "Web browser" as B
+participant "Bookstore application\n(Python)" as A
+database "MongoDB\nbookstore.books" as M
+Visitor -> B : open a book page
+B -> A : GET /books/{isbn}
+A -> M : findOne({isbn}, {title, authors.name, price, stock,\nratingAvg, ratingCount, latestReviews})
+M --> A : one document (authors, rating, 5 latest reviews) or null
+alt book found
+  A --> B : 200, book page
+else no such ISBN
+  A --> B : 404
+end
+B --> Visitor : page shown
+note over A, M : Exactly one database call, no $lookup
+@enduml

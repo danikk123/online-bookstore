@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam dpi 200
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam packageStyle rectangle
+actor Visitor
+actor Customer
+actor "Store staff" as Staff
+actor Moderator
+Customer -up-|> Visitor
+rectangle "Online bookstore" {
+  usecase "1. View a book page" as U1
+  usecase "2. Browse and filter\nthe catalogue" as U2
+  usecase "8. Read all reviews" as U8
+  usecase "9. View an author page" as U9
+  usecase "3. Place an order" as U3
+  usecase "4. View my orders" as U4
+  usecase "5. Manage the cart" as U5
+  usecase "7. Leave a review" as U7
+  usecase "6. Update order status" as U6
+  usecase "10. Add new books,\ncheck low stock" as U10
+  usecase "11. Edit author details" as U11
+  usecase "12. Moderate reviews,\nclean up old orders" as U12
+}
+Visitor -- U1
+Visitor -- U2
+Visitor -- U8
+Visitor -- U9
+Customer -- U3
+Customer -- U4
+Customer -- U5
+Customer -- U7
+U6 -- Staff
+U10 -- Staff
+U11 -- Staff
+U12 -- Moderator
+@enduml

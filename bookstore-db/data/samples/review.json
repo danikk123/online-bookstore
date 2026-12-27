@@ -1,0 +1,21 @@
+{
+  "_id": {
+    "$oid": "69ea8dbeed408cf5aa173929"
+  },
+  "bookId": {
+    "$oid": "6918f66de3375cfffad465d0"
+  },
+  "customer": {
+    "_id": {
+      "$oid": "6952d214c5460a423dfe227f"
+    },
+    "name": "Sergey Ivanov"
+  },
+  "rating": 2,
+  "title": "Weak second half",
+  "text": "More front color side sometimes purpose carry. Four could four without within cultural responsibility.",
+  "verifiedPurchase": true,
+  "createdAt": {
+    "$date": "2026-04-23T21:23:10Z"
+  }
+}
